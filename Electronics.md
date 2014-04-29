@@ -1,0 +1,10 @@
+The electronics of each Lightsweeper tile will be based around the Maxim MAX7219 7 segment display driver. This IC is capable of driving up to 8 7-segment displays, or 64 individual LEDS, using PWM. For our project, we will be using the MAX7219 to drive 3 "virtual" digits stacked on top of each other and represented by 21 RGB LEDs (2 LEDs per segment and no decimal point). Each virtual display will correspond to one of the three colors in the LEDs (Red, Green, and Blue). By varying the intensity of each display we will be able to mix virtually any color of the rainbow.
+
+
+The Maxim chip will be controlled by an Atmel ATTiny85 using SPI. The ATTiny85 is the same chip used in many micro Arduino boards. It is a programmable microcontroller that will act as a "middle man" between our high-level system controller and each tile's illuminated display. The ATTiny will communicate with the master control using an i2c bus and will also be responsible for monitoring the state of a velostat pressure sensor that will be embedded in each tile.
+
+The velostat sensor will be constructed of layers of velostat and some conducting material, by applying pressure to the velostat the electrical resistance between the conductors is reduced allowing the ATTiny to sense the amount of pressure applied. Umesh is currently investigating a reliable sensor design.
+
+The tiles will be powered by a (12 volt?) DC input run into a 5v voltage regulator. Currently the 7805 has been selected due to its low cost, but we may have to switch to a more robust voltage regulator if we encounter issues with power ripple on our serial buses or overheating.
+
+I am currently working on laying out two different PCBs--one will be a small business card-sized development board that we can get printed right away which we can use for testing and creating our software, the other layout will be for the actual Lightsweeper tiles and we can modify it as our physical design becomes more concrete.
