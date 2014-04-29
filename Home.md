@@ -1,1 +1,2 @@
-Welcome to the lightsweeper wiki!
+[Electronics]
+[Tile construction]
